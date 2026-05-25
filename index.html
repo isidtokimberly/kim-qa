@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimberly Kate Isidto — QA Engineer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:   #0D2B1F;
+    --forest-m: #174D37;
+    --forest-l: #1E6B4A;
+    --green:    #27AE60;
+    --green-l:  #2ECC71;
+    --green-xl: #A9DFBF;
+    --mint:     #EAFAF1;
+    --mint-d:   #D5F5E3;
+    --white:    #FFFFFF;
+    --offwhite: #F9FDF9;
+    --dark:     #0D2B1F;
+    --mid:      #2C5F45;
+    --gray:     #5D8A72;
+    --light:    #9ABFAE;
+    --border:   #C8E6D8;
+    --border-d: #A0CEB6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--dark);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ───────────────────────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--forest);
+    padding: 0 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 66px;
+    border-bottom: 2px solid var(--forest-m);
+  }
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+  .nav-name span { color: var(--green-l); }
+  .nav-links { display: flex; gap: 2.2rem; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--green-xl);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ──────────────────────────────────────────────────────────── */
+  .hero {
+    background: var(--forest);
+    padding: 6rem 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 80% 50%, rgba(39,174,96,.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1.6rem;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px; height: 1.5px;
+    background: var(--green);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.6rem, 5.5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--green-l); }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--green-xl);
+    max-width: 580px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.8rem 1.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all .2s;
+    cursor: pointer; letter-spacing: 0.01em;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+    border: 1.5px solid var(--green);
+  }
+  .btn-primary:hover { background: var(--green-l); border-color: var(--green-l); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,.3);
+  }
+  .btn-outline:hover { border-color: var(--white); }
+
+  /* ── STATUS BAR ────────────────────────────────────────────────────── */
+  .status-bar {
+    background: var(--forest-m);
+    padding: 1rem 3rem;
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    justify-content: center;
+    border-bottom: 1px solid var(--forest-l);
+  }
+  .status-item {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 0.9rem; color: var(--green-xl);
+    font-weight: 400;
+  }
+  .status-item strong { color: var(--white); font-weight: 600; }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green-l); flex-shrink: 0;
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  /* ── SECTIONS ──────────────────────────────────────────────────────── */
+  section { padding: 5.5rem 3rem; }
+  .section-mint { background: var(--mint); }
+  .section-white { background: var(--white); }
+  .section-inner { max-width: 860px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+    color: var(--forest);
+    letter-spacing: -0.025em;
+    margin-bottom: 2.5rem;
+    line-height: 1.15;
+  }
+
+  /* ── STATS ─────────────────────────────────────────────────────────── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+  .stat-cell {
+    background: var(--white);
+    padding: 1.75rem 1.5rem;
+  }
+  .stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    color: var(--forest);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .stat-val span { color: var(--green); }
+  .stat-lbl { font-size: 0.88rem; color: var(--gray); line-height: 1.45; }
+
+  /* ── SKILLS ────────────────────────────────────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .skill-cell {
+    background: var(--white);
+    padding: 1.6rem 1.75rem;
+  }
+  .skill-cell-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--green);
+    background: var(--mint);
+    border: 1px solid var(--border);
+    padding: 2px 9px; border-radius: 2px;
+    margin-bottom: 0.7rem;
+  }
+  .skill-cell-tag.learning {
+    color: var(--gray);
+    background: var(--offwhite);
+    border-color: var(--border);
+  }
+  .skill-cell-title {
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 0.45rem;
+    line-height: 1.3;
+  }
+  .skill-cell-body {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* ── EXPERIENCE ────────────────────────────────────────────────────── */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-period {
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--green); letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .exp-org { font-size: 0.85rem; color: var(--gray); }
+  .exp-title {
+    font-size: 1.15rem; font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 0.55rem; line-height: 1.3;
+  }
+  .exp-desc {
+    font-size: 0.95rem; color: var(--mid);
+    line-height: 1.75; margin-bottom: 1rem;
+  }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.75rem; font-weight: 500;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    color: var(--gray);
+    background: var(--mint);
+    border-radius: 2px;
+  }
+
+  /* ── PROJECTS ──────────────────────────────────────────────────────── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .project-card {
+    background: var(--white);
+    padding: 1.75rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+  .project-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--mint-d);
+    line-height: 1;
+  }
+  .project-title {
+    font-size: 1rem; font-weight: 600;
+    color: var(--forest); line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.9rem; color: var(--gray);
+    line-height: 1.65; flex: 1;
+  }
+  .project-link {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--green);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    width: fit-content;
+    border-bottom: 1.5px solid var(--green);
+    padding-bottom: 1px;
+    transition: opacity .2s;
+    margin-top: 4px;
+  }
+  .project-link:hover { opacity: 0.6; }
+
+  /* ── CONTACT ───────────────────────────────────────────────────────── */
+  .contact-section {
+    background: var(--forest);
+    padding: 5.5rem 3rem;
+  }
+  .contact-inner {
+    max-width: 860px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .contact-label-light {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 0.5rem;
+  }
+  .contact-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--white);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .contact-desc {
+    font-size: 1rem; color: var(--green-xl);
+    line-height: 1.8; margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-row {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 0.95rem;
+    color: var(--green-xl);
+    text-decoration: none;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 3px;
+    transition: all .2s;
+  }
+  .contact-row:hover {
+    background: rgba(39,174,96,.12);
+    border-color: var(--green);
+    color: var(--white);
+  }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: rgba(39,174,96,.15);
+    border: 1px solid rgba(39,174,96,.3);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    color: var(--green-l);
+  }
+  .contact-label { font-weight: 600; color: var(--white); font-size: 0.95rem; }
+  .contact-val { font-size: 0.82rem; color: var(--green-xl); margin-top: 1px; }
+
+  /* ── FOOTER ────────────────────────────────────────────────────────── */
+  footer {
+    background: #071A10;
+    color: var(--light);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    border-top: 1px solid var(--forest-l);
+  }
+  footer span { color: var(--green-l); font-weight: 500; }
+
+  /* ── ANIMATIONS ────────────────────────────────────────────────────── */
+  .fade-up {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ────────────────────────────────────────────────────── */
+  @media(max-width:700px){
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    section, .contact-section { padding: 3.5rem 1.25rem; }
+    .hero { padding: 4rem 1.25rem 3rem; }
+    .status-bar { padding: 1rem 1.25rem; gap: 1rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Kimberly<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-inner">
+    <div class="hero-label">QA Engineer Portfolio</div>
+    <h1>I find the bugs<br>before <em>your users do.</em></h1>
+    <p class="hero-desc">
+      Software QA Engineer with 2 years of freelance experience in manual testing, API testing, regression testing, and structured defect reporting. Based in the Philippines — open to remote work worldwide.
+    </p>
+    <div class="hero-actions">
+      <a href="Kimberly_Kate_Resume_Short.docx" class="btn btn-primary" download>Download Resume</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <div class="status-item">
+    <div class="status-dot"></div>
+    <strong>Open to Work</strong>&nbsp;— Remote / On-site
+  </div>
+  <div class="status-item">📍 El Salvador City, Misamis Oriental, PH</div>
+  <div class="status-item">🎓 B.S. Computer Engineering — 2026</div>
+  <div class="status-item">🧪 Learning: Cypress Test Automation</div>
+</div>
+
+<!-- STATS -->
+<section class="section-white">
+  <div class="section-inner">
+    <div class="section-label">By the numbers</div>
+    <div class="section-title">Delivered so far</div>
+    <div class="stats-grid">
+      <div class="stat-cell fade-up">
+        <div class="stat-val">2<span>+</span></div>
+        <div class="stat-lbl">Years of hands-on QA experience</div>
+      </div>
+      <div class="stat-cell fade-up">
+        <div class="stat-val">150<span>+</span></div>
+        <div class="stat-lbl">Defect reports logged in Jira</div>
+      </div>
+      <div class="stat-cell fade-up">
+        <div class="stat-val">200<span>+</span></div>
+        <div class="stat-lbl">Manual test cases executed</div>
+      </div>
+      <div class="stat-cell fade-up">
+        <div class="stat-val">10<span>+</span></div>
+        <div class="stat-lbl">REST API endpoints tested via Postman</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section-mint" id="skills">
+  <div class="section-inner">
+    <div class="section-label">Capabilities</div>
+    <div class="section-title">Skills & tools</div>
+    <div class="skills-grid">
+
+      <div class="skill-cell fade-up">
+        <div class="skill-cell-tag">Core strength</div>
+        <div class="skill-cell-title">Manual Testing</div>
+        <div class="skill-cell-body">Regression, smoke, functional, exploratory, and UAT. Structured test case design and thorough execution across web and mobile environments.</div>
+      </div>
+
+      <div class="skill-cell fade-up">
+        <div class="skill-cell-tag">Core strength</div>
+        <div class="skill-cell-title">API Testing</div>
+        <div class="skill-cell-body">REST API validation using Postman — payloads, status codes, authentication flows, and error handling. Caught 3 critical defects before UAT.</div>
+      </div>
+
+      <div class="skill-cell fade-up">
+        <div class="skill-cell-tag">Core strength</div>
+        <div class="skill-cell-title">Bug Lifecycle & Jira</div>
+        <div class="skill-cell-body">End-to-end defect management — discovery, triage, reproduction steps, developer handoff, and closure verification across 2 client projects.</div>
+      </div>
+
+      <div class="skill-cell fade-up">
+        <div class="skill-cell-tag">Core strength</div>
+        <div class="skill-cell-title">QA Documentation</div>
+        <div class="skill-cell-body">Test plans, test cases, and QA process docs in Confluence. Traceable documentation that supports sprint consistency and team onboarding.</div>
+      </div>
+
+      <div class="skill-cell fade-up">
+        <div class="skill-cell-tag">Core strength</div>
+        <div class="skill-cell-title">Agile / Scrum</div>
+        <div class="skill-cell-body">Active participant in sprint ceremonies — planning, standups, and retrospectives. Cross-functional collaboration with developers and product owners.</div>
+      </div>
+
+      <div class="skill-cell fade-up">
+        <div class="skill-cell-tag learning">Currently learning</div>
+        <div class="skill-cell-title">Test Automation</div>
+        <div class="skill-cell-body">Building foundational automation skills via self-directed Cypress study. Documenting test flows and scenarios to prepare for automation implementation.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section-white" id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work history</div>
+    <div class="section-title">Experience</div>
+
+    <div class="exp-item fade-up">
+      <div>
+        <div class="exp-period">Feb 2024 – Jan 2026</div>
+        <div class="exp-org">Freelance · Remote</div>
+      </div>
+      <div>
+        <div class="exp-title">Software QA Engineer</div>
+        <div class="exp-desc">Executed 200+ manual test cases per release across functional, regression, and smoke testing. Managed 150+ defect reports in Jira across 2 client projects, owning the full bug lifecycle from discovery through closure. Validated 10+ REST API endpoints via Postman — catching 3 critical defects before UAT. Authored test plans and QA documentation in Confluence within an Agile/Scrum workflow.</div>
+        <div class="exp-tags">
+          <span class="tag">Manual Testing</span>
+          <span class="tag">Regression Testing</span>
+          <span class="tag">Smoke Testing</span>
+          <span class="tag">API Testing</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Postman</span>
+          <span class="tag">Confluence</span>
+          <span class="tag">Agile / Scrum</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div>
+        <div class="exp-period">Dec 2025 – Feb 2026</div>
+        <div class="exp-org">Magnaphil System Sales · On-site</div>
+      </div>
+      <div>
+        <div class="exp-title">Network Systems Intern</div>
+        <div class="exp-desc">Deployed network infrastructure across 3 client sites — routers, switches, access points, and IP cameras. Performed root-cause troubleshooting on LAN/WAN issues and documented resolutions for future reference.</div>
+        <div class="exp-tags">
+          <span class="tag">Network Deployment</span>
+          <span class="tag">Troubleshooting</span>
+          <span class="tag">CISCO</span>
+          <span class="tag">LAN / WAN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div>
+        <div class="exp-period">May 2025 – 2026</div>
+        <div class="exp-org">ICpEP.SE Region 10</div>
+      </div>
+      <div>
+        <div class="exp-title">Vice Governor – Education</div>
+        <div class="exp-desc">Directed technical training programmes, competitions, and workshops for 300+ Computer Engineering students across Region 10. Coordinated with university chapters and industry partners to align academic and industry expectations.</div>
+        <div class="exp-tags">
+          <span class="tag">Programme Management</span>
+          <span class="tag">Stakeholder Communication</span>
+          <span class="tag">Leadership</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section-mint" id="projects">
+  <div class="section-inner">
+    <div class="section-label">Learning & projects</div>
+    <div class="section-title">What I am building</div>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <div class="project-num">01</div>
+        <div class="project-title">Cypress Automation Practice</div>
+        <div class="project-desc">Self-directed test automation study using Cypress. Writing end-to-end test scripts for web apps, learning selectors, assertions, and test structure.</div>
+        <a href="https://github.com/isidtokimberly/Kimberly-QA" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-num">02</div>
+        <div class="project-title">Postman API Test Collection</div>
+        <div class="project-desc">Documented Postman collection covering REST API validation — request/response testing, status code verification, and edge-case error handling scenarios.</div>
+        <a href="https://github.com/isidtokimberly/Kimberly-QA" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-num">03</div>
+        <div class="project-title">QA Bug Report Samples</div>
+        <div class="project-desc">Sample defect reports demonstrating structured bug documentation — steps to reproduce, expected vs actual results, severity ratings, and environment details.</div>
+        <a href="https://github.com/isidtokimberly/Kimberly-QA" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-num">04</div>
+        <div class="project-title">Test Case Templates</div>
+        <div class="project-desc">Ready-to-use templates for regression, smoke, and functional testing — built from real QA experience and formatted for Jira and Confluence import.</div>
+        <a href="https://github.com/isidtokimberly/Kimberly-QA" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-label-light">Get in touch</div>
+      <div class="contact-heading">Open to QA opportunities worldwide.</div>
+      <p class="contact-desc">
+        Actively seeking remote-friendly Software QA Engineer or Software Tester roles. Detail-oriented, thorough, and genuinely passionate about quality — let us talk.
+      </p>
+      <a href="Kimberly_Kate_Resume_Short.docx" class="btn btn-primary" download>Download Resume</a>
+    </div>
+    <div class="contact-list">
+      <a class="contact-row" href="mailto:isidtokimberlykate@gmail.com">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">isidtokimberlykate@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-row" href="tel:+639059739073">
+        <div class="contact-icon">☎</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">+63 905 973 9073</div>
+        </div>
+      </a>
+      <a class="contact-row" href="https://github.com/isidtokimberly" target="_blank">
+        <div class="contact-icon">⌥</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-val">github.com/isidtokimberly</div>
+        </div>
+      </a>
+      <a class="contact-row" href="https://www.linkedin.com/in/kimberly-kate-isidto-7b6167398/" target="_blank">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val">linkedin.com/in/kimberly-kate-isidto</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Kimberly Kate C. Isidto</span> — Software QA Engineer &nbsp;·&nbsp; El Salvador City, PH &nbsp;·&nbsp; Open to Remote &nbsp;·&nbsp; 2026
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
